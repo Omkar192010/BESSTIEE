@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Well Do You Know Me? Friendship Quiz</title>
+<meta name="claude:search" content="A friendship quiz game. Make a 7-question quiz about yourself, send the link to a friend, and see their match score in percent. Animated nature background with clouds, hills, falling leaves and butterflies. Like a BFF test or how well do you know me quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#5fc3ff;--sky2:#c9f0ff;--sky3:#fff3c4;--sun:#fff7b8;--glow:#ffee8855;--h1:#6fcf6a;--h2:#3fae5a;--card:rgba(255,255,255,.88);--ink:#16342a;--opt:#ffffffcc;--line:#16342a22;--accent:#2fae63;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#0b1233;--sky2:#1b2a5c;--sky3:#3a3a6e;--sun:#e9eeff;--glow:#aabbff44;--h1:#1f5a45;--h2:#173f36;--card:rgba(16,24,38,.86);--ink:#eaf5ee;--opt:#ffffff12;--line:#ffffff2a}}
+:root[data-theme="dark"]{--sky1:#0b1233;--sky2:#1b2a5c;--sky3:#3a3a6e;--sun:#e9eeff;--glow:#aabbff44;--h1:#1f5a45;--h2:#173f36;--card:rgba(16,24,38,.86);--ink:#eaf5ee;--opt:#ffffff12;--line:#ffffff2a}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:var(--sky2)}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3));background-size:100% 170%;animation:sky 30s ease-in-out infinite alternate}
+@keyframes sky{to{background-position:0 100%}}
+.sun{position:absolute;right:11%;top:9%;width:90px;height:90px;border-radius:50%;background:var(--sun);box-shadow:0 0 80px 40px var(--glow);animation:pulse 5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+.cloud{position:absolute;left:-300px;top:var(--y);width:var(--w);height:50px;background:#fff;border-radius:60px;opacity:.85;animation:drift var(--t) linear infinite;animation-delay:var(--d)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:80px;height:80px;left:25px;top:-38px}.cloud::after{width:60px;height:60px;left:95px;top:-24px}
+@keyframes drift{to{transform:translateX(calc(100vw + 600px))}}
+.hill{position:absolute;bottom:-32vh;left:-10%;width:120%;height:58vh;border-radius:50% 50% 0 0;background:var(--h2);animation:sway 14s ease-in-out infinite alternate}
+.hill.a{background:var(--h1);bottom:-38vh;height:60vh;animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes sway{to{transform:translateX(4%)}}
+.p{position:absolute;top:-30px;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(360deg)}}
+.bf{position:absolute;font-size:26px;animation:wander ease-in-out infinite}
+@keyframes wander{25%{transform:translate(30vw,-12vh)}50%{transform:translate(55vw,6vh)}75%{transform:translate(25vw,14vh)}}
+main{min-height:100vh;display:flex;padding:24px 0}
+.card{width:min(560px,92vw);margin:auto;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 50px #0003;animation:rise .6s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.card.slide{animation:slideIn .45s cubic-bezier(.2,1,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(70px)}}
+.card.out{animation:slideOut .28s ease-in forwards}
+@keyframes slideOut{to{opacity:0;transform:translateX(-70px)}}
+.emoji{font-size:3.2rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.1;margin:.2em 0 .3em;font-weight:800}
+h2{font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.2;margin:.3em 0 .6em}
+h3{margin:1.2em 0 .2em}
+p{margin:.4em 0 1em;font-size:1.1rem;opacity:.9}
+.big{display:block;width:100%;margin:10px 0;padding:14px 18px;border:0;border-radius:16px;font:800 1.15rem 'Baloo 2',sans-serif;color:#0b2e1b;background:linear-gradient(135deg,#9be564,#4cd08a);cursor:pointer;text-decoration:none;transition:transform .15s}
+.big:active,.opt:active{transform:scale(.97)}
+.big.ghost{background:var(--opt);color:var(--ink);border:2px solid var(--line)}
+.big.wa{background:linear-gradient(135deg,#7bf29a,#25d366)}
+input{width:100%;margin:8px 0;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--opt);color:var(--ink);font:700 1.1rem 'Baloo 2',sans-serif;text-align:center}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9be564,#2fae63);border-radius:9px;transition:width .4s}
+.step{margin:.7em 0 0;font-size:.95rem;opacity:.7}
+.opt{display:block;width:100%;margin:9px 0;padding:14px 16px;text-align:left;border-radius:16px;border:2px solid var(--line);background:var(--opt);color:var(--ink);font:700 1.1rem 'Baloo 2',sans-serif;cursor:pointer;transition:transform .15s,border-color .2s}
+.opt:hover,.opt.sel{border-color:var(--accent)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.g .opt{padding:9px 12px;font-size:1rem;margin:5px 0}.opt small{display:block;font-size:.8rem;font-weight:500;opacity:.7}
+input[type=date]{margin:14px 0;cursor:pointer}
+.opt.sel{background:#2fae6333;animation:pop .3s}.opt.fade{opacity:.35;transition:opacity .2s}@keyframes pop{50%{transform:scale(1.05)}}
+.ring{position:relative;width:170px;margin:10px auto}.ring svg{width:100%}
+.ring .bg{fill:none;stroke:var(--line);stroke-width:10}
+.ring .fg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.4s ease}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;font-weight:800}
+.lab{font-size:1.25rem;font-weight:800;margin:0 0 .6em}
+ul{list-style:none;margin:0;padding:0;text-align:left}
+li{padding:9px 12px;margin:6px 0;border-radius:12px;background:var(--opt);border:1px solid var(--line)}
+li b{display:block;font-size:.95rem}li span{font-size:.95rem;opacity:.85}
+li.no{border-color:#e8645a88}
+@media (prefers-reduced-motion:reduce){.scene,.sun,.cloud,.hill,.p,.bf,.emoji,.card,.card.slide,.card.out,.opt.sel{animation:none}.p,.bf{display:none}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div>
+  <i class="cloud" style="--y:7%;--w:180px;--t:70s;--d:-20s"></i>
+  <i class="cloud" style="--y:20%;--w:130px;--t:95s;--d:-60s"></i>
+  <i class="cloud" style="--y:33%;--w:210px;--t:120s;--d:-5s"></i>
+  <div class="hill a"></div><div class="hill"></div>
+  <div id="fl"></div>
+</div>
+<main><div id="app" style="width:100%;display:flex"></div></main>
+
+<script>
+(function(){
+var BASE=''; // optional: put your deployed site address here, e.g. 'https://mysite.netlify.app/'. Empty = current address.
+var Q=[
+["favourite sport",["🏏 Cricket","⚽ Football","🏸 Badminton","🤼 Kabaddi"]],
+["favourite thing to do in free time",["📱 Watch videos","🎮 Play games","😴 Sleep","🛵 Roam with friends"]],
+["favourite drink",["☕ Chai","🥤 Cold drink","🧋 Coffee","🥭 Fresh juice"]],
+["favourite place to be",["🏖️ Beach","⛰️ Mountains","🏠 Home","🛍️ Mall"]],
+["zodiac sign (rashi)",["♈ Aries<small>Mesh</small>","♉ Taurus<small>Vrishabh</small>","♊ Gemini<small>Mithun</small>","♋ Cancer<small>Kark</small>","♌ Leo<small>Singh</small>","♍ Virgo<small>Kanya</small>","♎ Libra<small>Tula</small>","♏ Scorpio<small>Vrischik</small>","♐ Sagittarius<small>Dhanu</small>","♑ Capricorn<small>Makar</small>","♒ Aquarius<small>Kumbh</small>","♓ Pisces<small>Meen</small>"]],
+["dream superpower",["🕊️ Flying","🫥 Invisibility","🧠 Mind reading","⏳ Time travel"]],
+["favourite season",["☀️ Summer","🌧️ Monsoon","❄️ Winter","🌸 Spring"]]];
+Q.push(["date of birth",null,1]);
+var N=Q.length,MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function optText(i,v){if(Q[i][2])return +v.slice(2)+' '+MN[+v.slice(0,2)-1];return Q[i][1][v].replace('<small>',' (').replace('</small>',')')}
+var app=document.getElementById('app');
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function link(t,o){return (BASE||location.href.split('#')[0])+'#'+t+enc(o)}
+function okName(n){return typeof n==='string'&&n.length>0&&n.length<=24}
+function okAns(a){return Array.isArray(a)&&a.length==N&&a.every(function(v,i){return typeof v==='string'&&(Q[i][2]?/^(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(v):/^\d+$/.test(v)&&+v<Q[i][1].length)})}
+function show(h,c){app.innerHTML='<div class="card'+(c?' '+c:'')+'">'+h+'</div>';window.scrollTo(0,0)}
+
+/* background particles */
+var fl=$('fl'),em=['🍃','🌸','🍂','✨','🍃'],i,s;
+for(i=0;i<22;i++){s=document.createElement('span');s.className='p';s.textContent=em[i%5];
+ s.style.cssText='left:'+Math.random()*100+'vw;font-size:'+(12+Math.random()*12)+'px;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+Math.random()*18+'s;--dx:'+(Math.random()*160-80)+'px';fl.appendChild(s)}
+for(i=0;i<3;i++){s=document.createElement('span');s.className='bf';s.textContent='🦋';
+ s.style.cssText='left:'+(5+i*25)+'vw;top:'+(45+i*10)+'vh;animation-duration:'+(16+i*5)+'s;animation-delay:-'+i*6+'s';fl.appendChild(s)}
+
+/* quiz engine: 7 questions, returns answer string like "3120013" */
+function ask(txt,done){var a=[];(function next(){var i=a.length,lock=false;if(i==N)return done(a);
+ function sh(h){show(h,'slide');setTimeout(function(){var b=$('pb');if(b)b.style.width=(i/N*100)+'%'},40)}
+ function go(){var c=app.firstChild;setTimeout(function(){c.classList.add('out');setTimeout(next,260)},200)}
+ var head='<div class="bar"><i id="pb" style="width:'+(Math.max(i-1,0)/N*100)+'%"></i></div><p class="step">Question '+(i+1)+' of '+N+'</p><h2>'+esc(txt(i))+'</h2>';
+ if(Q[i][2]){
+  sh(head+'<p>Tap the box to open the calendar. Only the day and month count.</p><input type="date" id="dt" min="1930-01-01" max="'+new Date().toISOString().slice(0,10)+'" aria-label="Date of birth"><button class="big" id="dn">Next →</button>');
+  var dt=$('dt');dt.onclick=function(){try{dt.showPicker()}catch(e){}};
+  $('dn').onclick=function(){if(!dt.value){dt.focus();return}if(lock)return;lock=true;a.push(dt.value.slice(5).replace('-',''));go()};
+  return}
+ var o=Q[i][1].map(function(t,k){return '<button class="opt" data-k="'+k+'">'+t+'</button>'}).join('');
+ sh(head+'<div class="'+(Q[i][1].length>4?'g':'')+'">'+o+'</div>');
+ [].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){if(lock)return;lock=true;b.classList.add('sel');[].forEach.call(app.querySelectorAll('.opt'),function(x){if(x!==b)x.classList.add('fade')});a.push(b.dataset.k);go()}});
+})()}
+
+function shareHTML(url,msg,wa){return '<input id="lk" readonly value="'+esc(url)+'" aria-label="Share link"><a class="big wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg+' '+url)+'">💬 '+wa+'</a><button class="big ghost" id="cp">📋 Copy link</button>'+(navigator.share?'<button class="big ghost" id="sh">📤 Share…</button>':'')}
+function wire(url,msg){var cp=$('cp'),l=$('lk');
+ function ok(){cp.textContent='✅ Copied!'}
+ function old(){l.select();try{document.execCommand('copy')}catch(e){}ok()}
+ cp.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,old)}else old()};
+ l.onclick=function(){this.select()};
+ var sh=$('sh');if(sh)sh.onclick=function(){navigator.share({text:msg,url:url}).catch(function(){})}}
+
+/* screens */
+function home(){
+ show('<div class="emoji">🌿</div><h1>How well do you know me?</h1><p>Make a fun 8-question quiz about yourself, send it to a friend, and see their friendship score in %.</p><button class="big" id="go">✨ Create my quiz</button>');
+ $('go').onclick=nameStep}
+
+function nameStep(){
+ show('<div class="emoji">✍️</div><h2>What’s your name?</h2><form id="f"><input id="n" maxlength="20" placeholder="Your name" autocomplete="off" required><button class="big">Next →</button></form>');
+ $('n').focus();
+ $('f').onsubmit=function(e){e.preventDefault();var n=$('n').value.trim();if(!n)return;
+  ask(function(i){return 'What is your '+Q[i][0]+'?'},function(d){done(n,d)})}}
+
+function done(n,d){
+ var url=link('c',[n,d]),msg='Hey! Let’s see how well you know me 😄 Take my friendship quiz:';
+ show('<div class="emoji">🎉</div><h1>Your quiz is ready, '+esc(n)+'!</h1><p>Send this link to your friend. When they finish, they will send you their score.</p>'+shareHTML(url,msg,'Send on WhatsApp')+'<button class="big ghost" id="again">Make another quiz</button>');
+ wire(url,msg);$('again').onclick=home}
+
+function friendIntro(d){var cn=d[0];
+ show('<div class="emoji">🎯</div><h1>'+esc(cn)+' made a quiz about themselves!</h1><p>How well do you know '+esc(cn)+'? Answer '+N+' questions and get your friendship score.</p><form id="f"><input id="n" maxlength="20" placeholder="Your name" autocomplete="off" required><button class="big">Start →</button></form>');
+ $('n').focus();
+ $('f').onsubmit=function(e){e.preventDefault();var fn=$('n').value.trim();if(!fn)return;
+  ask(function(i){return 'What is '+cn+'’s '+Q[i][0]+'?'},function(fd){friendResult(cn,d[1],fn,fd)})}}
+
+function score(cd,fd){var m=0;for(var i=0;i<N;i++)if(cd[i]==fd[i])m++;return Math.round(m/N*100)}
+function label(p){return p==100?'🏆 Soulmates! Perfect match':p>=70?'💛 Best friends!':p>=40?'🙂 Good friends, spend more time together':'😄 Time to hang out more!'}
+function ring(p){var arc=$('arc'),pc=$('pc');setTimeout(function(){arc.style.strokeDashoffset=326.7*(1-p/100)},60);
+ var t0=performance.now();(function f(t){var k=Math.min((t-t0)/1400,1);pc.textContent=Math.round(p*k)+'%';if(k<1)requestAnimationFrame(f)})(t0)}
+function resultHTML(cn,cd,fn,fd){var p=score(cd,fd),r='';
+ for(var i=0;i<N;i++){var ok=cd[i]==fd[i];
+  r+='<li class="'+(ok?'ok':'no')+'"><b>'+(ok?'✅ ':'❌ ')+Q[i][0]+'</b><span>'+(ok?esc(optText(i,fd[i])):esc(fn)+': '+esc(optText(i,fd[i]))+' · '+esc(cn)+': '+esc(optText(i,cd[i])))+'</span></li>'}
+ return '<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/></svg><b id="pc">0%</b></div><p class="lab">'+label(p)+'</p><ul>'+r+'</ul>'}
+
+function friendResult(cn,cd,fn,fd){var p=score(cd,fd),url=link('r',[cn,cd,fn,fd]),
+ msg='Hey '+cn+'! I took your quiz and we are '+p+'% friends 😄 See my answers:';
+ show('<h1>'+esc(fn)+', you know '+esc(cn)+' '+p+'%!</h1>'+resultHTML(cn,cd,fn,fd)+'<h3>Now tell '+esc(cn)+'!</h3><p>Send your result so '+esc(cn)+' can see it.</p>'+shareHTML(url,msg,'Send result to '+esc(cn))+'<button class="big ghost" id="mk">✨ Create my own quiz</button>');
+ wire(url,msg);ring(p);$('mk').onclick=function(){location.hash='';home()}}
+
+function creatorView(d){var p=score(d[1],d[3]);
+ show('<div class="emoji">🎉</div><h1>'+esc(d[2])+' took '+esc(d[0])+'’s quiz!</h1>'+resultHTML(d[0],d[1],d[2],d[3])+'<button class="big" id="mk">✨ Create my own quiz</button>');
+ ring(p);$('mk').onclick=function(){location.hash='';home()}}
+
+function route(){var h=location.hash.slice(1),t=h[0],d=h.length>1?dec(h.slice(1)):null;
+ if(t==='c'&&d&&okName(d[0])&&okAns(d[1]))return friendIntro(d);
+ if(t==='r'&&d&&okName(d[0])&&okAns(d[1])&&okName(d[2])&&okAns(d[3]))return creatorView(d);
+ home()}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
